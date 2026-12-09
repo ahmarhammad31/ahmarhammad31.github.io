@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ahmar Hammad — Software Developer</title>
+<meta name="description" content="Ahmar Hammad — Computer Science student at ITU Lahore. C++ and Python developer: secure full-stack apps, chess AI, search and game-playing agents, Unity games.">
+<meta name="theme-color" content="#0b0b1a">
+<meta property="og:title" content="Ahmar Hammad — Software Developer">
+<meta property="og:description" content="CS student at ITU Lahore. Projects in C++, Python, full-stack web and game AI.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://ahmarhammad31.github.io/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%237c5cff'/%3E%3Cstop offset='1' stop-color='%2300d4ff'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Ctext x='32' y='43' font-family='Arial,sans-serif' font-size='28' font-weight='800' fill='white' text-anchor='middle'%3EAH%3C/text%3E%3C/svg%3E">
+<script>if ('IntersectionObserver' in window) document.documentElement.classList.add('js');</script>
+<style>
+  :root {
+    --bg: #0b0b1a; --bg2: #11112a; --surface: rgba(255,255,255,.045); --surface-hi: rgba(255,255,255,.075);
+    --text: #eef0ff; --muted: #a3a8c7; --border: rgba(255,255,255,.09);
+    --violet: #7c5cff; --cyan: #00d4ff; --pink: #ff4ecd; --green: #2ee59d; --amber: #ffb547; --red: #ff6b6b;
+    --grad: linear-gradient(120deg, var(--violet), var(--cyan) 55%, var(--pink));
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; overflow-x: clip; }
+  body {
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    background: var(--bg); color: var(--text); line-height: 1.6; font-size: 16px;
+    -webkit-font-smoothing: antialiased; overflow-x: clip;
+  }
+  /* soft grid texture */
+  body::before {
+    content: ""; position: fixed; inset: 0; z-index: -2; pointer-events: none;
+    background-image: linear-gradient(rgba(255,255,255,.035) 1px, transparent 1px),
+                      linear-gradient(90deg, rgba(255,255,255,.035) 1px, transparent 1px);
+    background-size: 48px 48px;
+    mask-image: radial-gradient(ellipse at 50% 0%, #000 30%, transparent 75%);
+  }
+  a { color: var(--cyan); text-decoration: none; }
+  .wrap { max-width: 1000px; margin: 0 auto; padding: 0 24px; }
+  .grad-text { background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent; }
+
+  /* Nav */
+  nav { position: sticky; top: 0; z-index: 20; background: rgba(11,11,26,.7); backdrop-filter: blur(14px); border-bottom: 1px solid var(--border); }
+  nav .wrap { display: flex; justify-content: space-between; align-items: center; height: 62px; }
+  .logo { display: flex; align-items: center; gap: 10px; font-weight: 800; color: var(--text); font-size: 17px; }
+  .logo i { width: 32px; height: 32px; border-radius: 9px; background: var(--grad); display: grid; place-items: center; font-style: normal; font-size: 13px; color: #fff; }
+  nav ul { list-style: none; display: flex; gap: 6px; }
+  nav ul a { color: var(--muted); font-size: 15px; font-weight: 500; padding: 7px 13px; border-radius: 8px; transition: .2s; }
+  nav ul a:hover { color: var(--text); background: var(--surface-hi); }
+
+  /* Hero */
+  .hero { position: relative; padding: 96px 0 80px; }
+  .blob { position: absolute; border-radius: 50%; filter: blur(80px); opacity: .55; z-index: -1; animation: float 14s ease-in-out infinite; }
+  .b1 { width: 420px; height: 420px; background: var(--violet); top: -60px; right: -80px; }
+  .b2 { width: 340px; height: 340px; background: var(--cyan); top: 180px; right: 220px; opacity: .35; animation-delay: -5s; }
+  .b3 { width: 300px; height: 300px; background: var(--pink); top: 60px; left: -160px; opacity: .3; animation-delay: -9s; }
+  @keyframes float { 0%,100% { transform: translate(0,0) scale(1); } 33% { transform: translate(30px,-30px) scale(1.08); } 66% { transform: translate(-25px,20px) scale(.95); } }
+
+  .badge { display: inline-flex; align-items: center; gap: 9px; padding: 7px 15px; border-radius: 999px; background: rgba(46,229,157,.1); border: 1px solid rgba(46,229,157,.3); color: var(--green); font-size: 14px; font-weight: 600; margin-bottom: 26px; }
+  .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--green); box-shadow: 0 0 0 0 rgba(46,229,157,.7); animation: pulse 2s infinite; }
+  @keyframes pulse { 70% { box-shadow: 0 0 0 10px rgba(46,229,157,0); } 100% { box-shadow: 0 0 0 0 rgba(46,229,157,0); } }
+  .hello { font-size: 20px; color: var(--muted); font-weight: 500; }
+  h1 { font-size: clamp(44px, 8vw, 78px); line-height: 1.02; letter-spacing: -2px; font-weight: 800; margin: 4px 0 18px; }
+  .roles { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 24px; }
+  .role { font-size: 14.5px; font-weight: 600; padding: 6px 14px; border-radius: 10px; border: 1px solid; }
+  .role.r1 { color: #b6a6ff; border-color: rgba(124,92,255,.45); background: rgba(124,92,255,.12); }
+  .role.r2 { color: #7fe9ff; border-color: rgba(0,212,255,.4); background: rgba(0,212,255,.1); }
+  .role.r3 { color: #ff9be4; border-color: rgba(255,78,205,.4); background: rgba(255,78,205,.1); }
+  .role.r4 { color: #ffd08a; border-color: rgba(255,181,71,.4); background: rgba(255,181,71,.1); }
+  .lead { font-size: 19px; color: var(--muted); max-width: 640px; margin-bottom: 34px; }
+  .lead strong { color: var(--text); }
+  .actions { display: flex; flex-wrap: wrap; gap: 12px; }
+  .btn { display: inline-flex; align-items: center; gap: 9px; padding: 12px 22px; border-radius: 12px; font-weight: 600; font-size: 15px; color: var(--text); background: var(--surface-hi); border: 1px solid var(--border); transition: transform .2s, box-shadow .2s, border-color .2s; }
+  .btn:hover { transform: translateY(-2px); border-color: rgba(255,255,255,.25); }
+  .btn.primary { background: var(--grad); border: none; color: #fff; box-shadow: 0 8px 28px rgba(124,92,255,.4); }
+  .btn.primary:hover { box-shadow: 0 12px 36px rgba(0,212,255,.45); }
+  .btn svg { width: 18px; height: 18px; fill: currentColor; }
+
+  /* Stats strip */
+  .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-top: 64px; }
+  .stat-box { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 18px 20px; }
+  .stat-box b { display: block; font-size: 30px; font-weight: 800; line-height: 1.1; }
+  .stat-box span { color: var(--muted); font-size: 14px; }
+
+  /* Sections */
+  section { padding: 64px 0; }
+  .kicker { font-family: ui-monospace, "Cascadia Code", Consolas, monospace; font-size: 14px; color: var(--cyan); margin-bottom: 6px; }
+  h2 { font-size: clamp(30px, 4vw, 38px); letter-spacing: -.8px; font-weight: 800; margin-bottom: 8px; }
+  .section-sub { color: var(--muted); margin-bottom: 32px; font-size: 17px; }
+
+  /* Project cards: each card sets --c (its accent colour) */
+  .grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
+  .card {
+    --c: var(--violet);
+    position: relative; background: var(--surface); border: 1px solid var(--border); border-radius: 20px;
+    padding: 26px; display: flex; flex-direction: column; overflow: hidden;
+    transition: transform .25s, border-color .25s, box-shadow .25s;
+  }
+  .card::before { content: ""; position: absolute; inset: 0 0 auto 0; height: 3px; background: linear-gradient(90deg, var(--c), transparent); }
+  .card::after { content: ""; position: absolute; width: 260px; height: 260px; right: -110px; top: -110px; border-radius: 50%; background: var(--c); opacity: .08; filter: blur(40px); transition: opacity .25s; pointer-events: none; }
+  .card:hover { transform: translateY(-4px); border-color: color-mix(in srgb, var(--c) 55%, transparent); box-shadow: 0 16px 40px -12px color-mix(in srgb, var(--c) 45%, transparent); }
+  .card:hover::after { opacity: .2; }
+  .card.feature { grid-column: 1 / -1; }
+  .head { display: flex; gap: 14px; align-items: flex-start; margin-bottom: 14px; }
+  .icon { flex: none; width: 48px; height: 48px; border-radius: 14px; display: grid; place-items: center; font-size: 24px; background: color-mix(in srgb, var(--c) 18%, transparent); border: 1px solid color-mix(in srgb, var(--c) 40%, transparent); }
+  .head-text { flex: 1; min-width: 0; }
+  .card-top { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
+  .card h3 { font-size: 19px; line-height: 1.3; font-weight: 700; }
+  .date { color: var(--muted); font-size: 13px; white-space: nowrap; font-family: ui-monospace, Consolas, monospace; }
+  .context { color: var(--c); font-size: 14px; font-weight: 600; filter: brightness(1.25); }
+  .card p { margin-bottom: 12px; color: #d2d5ec; }
+  .card ul { list-style: none; margin: 0 0 18px; }
+  .card li { position: relative; padding-left: 20px; margin-bottom: 7px; color: #d2d5ec; }
+  .card li::before { content: "▹"; position: absolute; left: 0; color: var(--c); filter: brightness(1.3); }
+  .tags { display: flex; flex-wrap: wrap; gap: 7px; margin-top: auto; padding-bottom: 16px; }
+  .tag { font-size: 12.5px; font-weight: 600; padding: 4px 11px; border-radius: 999px; color: color-mix(in srgb, var(--c) 55%, white); background: color-mix(in srgb, var(--c) 14%, transparent); border: 1px solid color-mix(in srgb, var(--c) 30%, transparent); }
+  .links { display: flex; gap: 18px; font-weight: 700; font-size: 14.5px; }
+  .links a { color: var(--c); filter: brightness(1.35); }
+  .links a:hover { text-decoration: underline; }
+  .feature-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 0 28px; }
+
+  .c-violet { --c: #7c5cff; } .c-cyan { --c: #00d4ff; } .c-pink { --c: #ff4ecd; }
+  .c-green { --c: #2ee59d; } .c-amber { --c: #ffb547; } .c-red { --c: #ff6b6b; }
+
+  .small-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; margin-top: 20px; }
+  .lc-row { display: flex; gap: 26px; margin: 4px 0 16px; }
+  .lc b { display: block; font-size: 30px; font-weight: 800; line-height: 1.1; }
+  .lc span { color: var(--muted); font-size: 13px; }
+  .bar i { display: block; height: 100%; }
+  .bar { display: flex; height: 8px; border-radius: 99px; overflow: hidden; margin-bottom: 16px; background: var(--surface-hi); }
+
+  /* Skills */
+  .skills { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+  .skills h3 { font-size: 13px; text-transform: uppercase; letter-spacing: 1.2px; color: var(--muted); margin-bottom: 14px; }
+  .skills .tags { padding: 0; margin-top: 0; }
+  .skills .tag.strong { color: #fff; background: color-mix(in srgb, var(--c) 45%, transparent); border-color: var(--c); }
+
+  /* Education */
+  .edu .tags { padding: 0; }
+
+  /* Contact */
+  .contact-box { text-align: center; padding: 56px 28px; border-radius: 28px; position: relative; overflow: hidden; background: linear-gradient(135deg, rgba(124,92,255,.22), rgba(0,212,255,.12) 50%, rgba(255,78,205,.18)); border: 1px solid rgba(255,255,255,.12); }
+  .contact-box h2 { font-size: clamp(32px, 5vw, 46px); }
+  .contact-box .actions { justify-content: center; }
+  footer { color: var(--muted); font-size: 14px; text-align: center; padding: 36px 0 44px; }
+  footer span { color: var(--pink); }
+
+  /* Reveal on scroll */
+  .js .reveal { opacity: 0; transform: translateY(24px); transition: opacity .7s ease, transform .7s ease; }
+  .js .reveal.in { opacity: 1; transform: none; }
+  @media (prefers-reduced-motion: reduce) {
+    .blob, .dot { animation: none; }
+    .js .reveal { opacity: 1; transform: none; transition: none; }
+    html { scroll-behavior: auto; }
+  }
+
+  @media (max-width: 760px) {
+    nav ul { display: none; }
+    .hero { padding: 64px 0 48px; }
+    .lead { font-size: 17px; }
+    .grid, .small-grid, .skills, .feature-cols { grid-template-columns: 1fr; }
+    .stats { grid-template-columns: repeat(2, 1fr); margin-top: 44px; }
+    .card-top { flex-direction: column; gap: 0; }
+    .card { padding: 22px; }
+    section { padding: 48px 0; }
+    .b1 { width: 280px; height: 280px; right: -120px; } .b2 { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <a class="logo" href="#top"><i>AH</i>Ahmar Hammad</a>
+    <ul>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#education">Education</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </div>
+</nav>
+
+<main id="top">
+  <header class="hero">
+    <div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div>
+    <div class="wrap">
+      <div class="badge"><span class="dot"></span>Open to internships</div>
+      <p class="hello">Hi, I'm 👋</p>
+      <h1><span class="grad-text">Ahmar Hammad</span></h1>
+      <div class="roles">
+        <span class="role r1">C++ Developer</span>
+        <span class="role r2">Python &amp; AI</span>
+        <span class="role r3">Game Dev</span>
+        <span class="role r4">Full-Stack</span>
+      </div>
+      <p class="lead">A Computer Science student at <strong>ITU Lahore</strong>, strongest in <strong>C++</strong> and <strong>Python</strong>. I've built a secure full-stack web app deployed on Linux and Docker, a chess engine with an alpha-beta AI, search and game-playing agents, and a 3D Unity game. I'm looking for a <strong>software engineering internship</strong>.</p>
+      <div class="actions">
+        <a class="btn primary" href="cv.pdf" download>
+          <svg viewBox="0 0 24 24"><path d="M12 16l-5-5h3V4h4v7h3l-5 5zm-7 2h14v2H5v-2z"/></svg>Download CV</a>
+        <a class="btn" href="https://github.com/ahmarhammad31" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.52-1.33-1.28-1.68-1.28-1.68-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.41-2.69 5.38-5.26 5.67.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5z"/></svg>GitHub</a>
+        <a class="btn" href="https://www.linkedin.com/in/ahmar-hammad-677916379/" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg>LinkedIn</a>
+      </div>
+
+      <div class="stats">
+        <div class="stat-box"><b class="grad-text">6</b><span>Projects built</span></div>
+        <div class="stat-box"><b style="color:var(--green)">33</b><span>LeetCode solved</span></div>
+        <div class="stat-box"><b style="color:var(--amber)">7</b><span>Search algorithms</span></div>
+        <div class="stat-box"><b style="color:var(--pink)">3</b><span>Linux VMs deployed</span></div>
+      </div>
+    </div>
+  </header>
+
+  <section id="projects">
+    <div class="wrap">
+      <p class="kicker reveal">// 01. projects</p>
+      <h2 class="reveal">Things I've built</h2>
+      <p class="section-sub reveal">What each project does, and the part I did.</p>
+
+      <div class="grid">
+        <article class="card feature c-violet reveal">
+          <div class="head">
+            <div class="icon">🩸</div>
+            <div class="head-text">
+              <div class="card-top"><h3>Blood Donor Registry: Secure Three-Tier Full-Stack Deployment</h3><span class="date">Dec 2026</span></div>
+              <div class="context">Computer Networks project · Team of 2 · I built the backend</div>
+            </div>
+          </div>
+          <p>A web app for registering and managing blood donors. Users manage their own records, and admins get a dashboard with totals and a breakdown by blood group. The app runs on three Linux VMs and also as a Docker deployment.</p>
+          <div class="feature-cols">
+            <ul>
+              <li>Express + PostgreSQL REST API with JWT in HttpOnly/Secure/SameSite cookies and bcrypt password hashing</li>
+              <li>Phone numbers encrypted at rest with AES-256-GCM</li>
+              <li>Zod validation blocks mass-assignment, with role-based access (401 vs 403)</li>
+            </ul>
+            <ul>
+              <li>Nginx TLS reverse proxy with HTTP→HTTPS redirect and login rate limiting</li>
+              <li>Default-deny UFW firewall, verified with nmap</li>
+              <li>Docker Compose version; fixed injected faults with curl, ss, nc and journalctl</li>
+            </ul>
+          </div>
+          <div class="tags">
+            <span class="tag">Node.js</span><span class="tag">Express</span><span class="tag">PostgreSQL</span><span class="tag">React</span><span class="tag">Nginx</span><span class="tag">TLS</span><span class="tag">Docker</span><span class="tag">UFW</span><span class="tag">Ubuntu</span>
+          </div>
+          <div class="links"><a href="https://github.com/ahmarhammad31/CN-project01-secure-fullstack-83-97" target="_blank" rel="noopener">View code →</a></div>
+        </article>
+
+        <article class="card c-amber reveal">
+          <div class="head">
+            <div class="icon">♞</div>
+            <div class="head-text">
+              <div class="card-top"><h3>Chess with AI Opponent</h3><span class="date">Aug 2026</span></div>
+              <div class="context">Personal project</div>
+            </div>
+          </div>
+          <ul>
+            <li>Full rules: castling, en passant, promotion, checkmate, stalemate, the fifty-move rule and threefold repetition</li>
+            <li>AI uses negamax with alpha-beta pruning, piece-square tables and capture-first move ordering</li>
+            <li>Human vs Human and Human vs AI modes, undo/redo, move notation, sound</li>
+          </ul>
+          <div class="tags"><span class="tag">C++</span><span class="tag">raylib</span><span class="tag">Game AI</span></div>
+          <div class="links"><a href="https://github.com/ahmarhammad31/Chess" target="_blank" rel="noopener">View code →</a></div>
+        </article>
+
+        <article class="card c-cyan reveal">
+          <div class="head">
+            <div class="icon">🧭</div>
+            <div class="head-text">
+              <div class="card-top"><h3>AI Maze Agents</h3><span class="date">Oct – Nov 2026</span></div>
+              <div class="context">Artificial Intelligence projects</div>
+            </div>
+          </div>
+          <ul>
+            <li>7 search algorithms (DFS, BFS, DLS, IDS, UCS, greedy, A*) with custom heuristics, plus a mode that compares them all</li>
+            <li>Minimax, alpha-beta and expectimax agents playing against enemy agents</li>
+            <li>Custom evaluation function for deeper adversarial play</li>
+          </ul>
+          <div class="tags"><span class="tag">Python</span><span class="tag">Search</span><span class="tag">Adversarial AI</span></div>
+          <div class="links">
+            <a href="https://github.com/ahmarhammad31/escape-the-maze" target="_blank" rel="noopener">Search →</a>
+            <a href="https://github.com/ahmarhammad31/maze-runner-multi-agent" target="_blank" rel="noopener">Multi-agent →</a>
+          </div>
+        </article>
+
+        <article class="card c-pink reveal">
+          <div class="head">
+            <div class="icon">🏃</div>
+            <div class="head-text">
+              <div class="card-top"><h3>Shadow Runner</h3><span class="date">Mar 2026</span></div>
+              <div class="context">3D endless runner</div>
+            </div>
+          </div>
+          <ul>
+            <li>Dual-character mechanic: switch to a "Shadow" form to get past obstacles</li>
+            <li>3-lane movement, jump and slide, with keyboard and mobile swipe controls</li>
+            <li>Spawner that ramps up difficulty, multi-mesh collisions, singleton managers</li>
+          </ul>
+          <div class="tags"><span class="tag">Unity</span><span class="tag">C#</span><span class="tag">Game Dev</span></div>
+          <div class="links"><a href="https://github.com/ahmarhammad31/ShadowRunnerUnityGameDev" target="_blank" rel="noopener">View code →</a></div>
+        </article>
+
+        <article class="card c-green reveal">
+          <div class="head">
+            <div class="icon">⏪</div>
+            <div class="head-text">
+              <div class="card-top"><h3>Time-Travel Debugger</h3><span class="date">Sep – Oct 2026</span></div>
+              <div class="context">Data Structures project</div>
+            </div>
+          </div>
+          <p>A client, load balancer and server system that records a program's execution step by step, so you can move <em>forwards and backwards</em> through it.</p>
+          <ul>
+            <li>Multithreaded load balancer that queues clients and starts the server when needed</li>
+            <li>Server records call-stack snapshots into a binary file with a CRC32 checksum and an index</li>
+          </ul>
+          <div class="tags"><span class="tag">C++</span><span class="tag">TCP Sockets</span><span class="tag">Threads</span><span class="tag">Binary I/O</span></div>
+          <div class="links"><a href="https://github.com/ahmarhammad31/time-travel-debugger" target="_blank" rel="noopener">View code →</a></div>
+        </article>
+      </div>
+
+      <div class="small-grid">
+        <article class="card c-red reveal">
+          <div class="head">
+            <div class="icon">🛍️</div>
+            <div class="head-text">
+              <div class="card-top"><h3>Showroom Website</h3><span class="date">Sep 2025</span></div>
+              <div class="context">My first web project</div>
+            </div>
+          </div>
+          <p>A responsive 3-page site with JavaScript form validation.</p>
+          <div class="tags"><span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">JavaScript</span></div>
+          <div class="links"><a href="https://github.com/ahmarhammad31/BSCS25097_ProductWebsite" target="_blank" rel="noopener">View code →</a></div>
+        </article>
+        <article class="card c-amber reveal">
+          <div class="head">
+            <div class="icon">⚡</div>
+            <div class="head-text">
+              <div class="card-top"><h3>LeetCode Practice</h3><span class="date">Ongoing</span></div>
+              <div class="context">Solved in C++</div>
+            </div>
+          </div>
+          <div class="lc-row">
+            <div class="lc"><b>33</b><span>Solved</span></div>
+            <div class="lc"><b style="color:var(--green)">18</b><span>Easy</span></div>
+            <div class="lc"><b style="color:var(--amber)">12</b><span>Medium</span></div>
+            <div class="lc"><b style="color:var(--red)">3</b><span>Hard</span></div>
+          </div>
+          <div class="bar"><i style="width:54.5%;background:var(--green)"></i><i style="width:36.4%;background:var(--amber)"></i><i style="width:9.1%;background:var(--red)"></i></div>
+          <div class="links">
+            <a href="https://leetcode.com/u/ahmarhammad31/" target="_blank" rel="noopener">Profile →</a>
+            <a href="https://github.com/ahmarhammad31/Leetcode-Solves" target="_blank" rel="noopener">Solutions →</a>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="skills">
+    <div class="wrap">
+      <p class="kicker reveal">// 02. skills</p>
+      <h2 class="reveal">My toolkit</h2>
+      <p class="section-sub reveal">The filled-in chips are my strongest skills.</p>
+      <div class="skills">
+        <div class="card c-violet reveal">
+          <h3>Languages</h3>
+          <div class="tags"><span class="tag strong">C++</span><span class="tag strong">Python</span><span class="tag">C#</span><span class="tag">JavaScript</span><span class="tag">SQL</span></div>
+        </div>
+        <div class="card c-cyan reveal">
+          <h3>Tools &amp; Frameworks</h3>
+          <div class="tags"><span class="tag strong">Git</span><span class="tag strong">Unity</span><span class="tag">React</span><span class="tag">Node.js</span><span class="tag">Express</span><span class="tag">PostgreSQL</span><span class="tag">Docker</span><span class="tag">Nginx</span><span class="tag">Linux</span></div>
+        </div>
+        <div class="card c-pink reveal">
+          <h3>Concepts</h3>
+          <div class="tags"><span class="tag">Data Structures</span><span class="tag">Algorithms</span><span class="tag">OOP</span><span class="tag">Search &amp; Game AI</span><span class="tag">REST APIs</span><span class="tag">Auth &amp; Encryption</span><span class="tag">Networking</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="education">
+    <div class="wrap">
+      <p class="kicker reveal">// 03. education</p>
+      <h2 class="reveal">Where I study</h2>
+      <p class="section-sub reveal">Currently in my third semester.</p>
+      <div class="card edu c-cyan reveal">
+        <div class="head">
+          <div class="icon">🎓</div>
+          <div class="head-text">
+            <div class="card-top"><h3>BS Computer Science, Information Technology University (ITU), Lahore</h3><span class="date">2025 – 2029</span></div>
+            <div class="context">Relevant coursework</div>
+          </div>
+        </div>
+        <div class="tags">
+          <span class="tag">Programming Fundamentals</span><span class="tag">OOP</span><span class="tag">Data Structures</span><span class="tag">Database Systems</span><span class="tag">Discrete Structures</span><span class="tag">Computer Networks</span><span class="tag">Artificial Intelligence</span><span class="tag">Digital Logic Design</span><span class="tag">Mobile App Development</span><span class="tag">Probability &amp; Statistics</span><span class="tag">Linear Algebra</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="wrap">
+      <div class="contact-box reveal">
+        <p class="kicker">// 04. contact</p>
+        <h2>Let's build something <span class="grad-text">together</span></h2>
+        <p class="section-sub">I'm open to internships. Email is the fastest way to reach me.</p>
+        <div class="actions">
+          <a class="btn primary" href="mailto:ahmarhammad31@gmail.com">
+            <svg viewBox="0 0 24 24"><path d="M20 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2zm0 4-8 5-8-5V6l8 5 8-5v2z"/></svg>Say hello</a>
+          <a class="btn" href="https://www.linkedin.com/in/ahmar-hammad-677916379/" target="_blank" rel="noopener">LinkedIn</a>
+          <a class="btn" href="https://github.com/ahmarhammad31" target="_blank" rel="noopener">GitHub</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>Built by Ahmar Hammad <span>♥</span> Lahore, Pakistan · © 2026</footer>
+
+<script>
+  // Fade sections in as they scroll into view
+  const items = document.querySelectorAll('.reveal');
+  if ('IntersectionObserver' in window) {
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+    }, { threshold: 0.05 });
+    items.forEach(el => io.observe(el));
+  }
+</script>
+</body>
+</html>
