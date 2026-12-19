@@ -227,7 +227,7 @@
               <div class="context">Computer Networks project · Team of 2 · I built the backend</div>
             </div>
           </div>
-          <p>A web app for registering and managing blood donors. Users manage their own records, and admins get a dashboard with totals and a breakdown by blood group. The app runs on three Linux VMs and also as a Docker deployment.</p>
+          <p>A web app for registering and managing blood donors. Users manage their own records, and admins get a dashboard with totals and a breakdown by blood group. I first deployed it on three Linux VMs and with Docker, and it now runs live on AWS EC2.</p>
           <div class="feature-cols">
             <ul>
               <li>Express + PostgreSQL REST API with JWT in HttpOnly/Secure/SameSite cookies and bcrypt password hashing</li>
@@ -237,13 +237,14 @@
             <ul>
               <li>Nginx TLS reverse proxy with HTTP→HTTPS redirect and login rate limiting</li>
               <li>Default-deny UFW firewall, verified with nmap</li>
-              <li>Docker Compose version; fixed injected faults with curl, ss, nc and journalctl</li>
+              <li>Live on AWS EC2 with Docker Compose, automated Let's Encrypt TLS, SSH-free admin access through Session Manager, and only web ports exposed</li>
+              <li>Fixed injected faults with curl, ss, nc and journalctl</li>
             </ul>
           </div>
           <div class="tags">
-            <span class="tag">Node.js</span><span class="tag">Express</span><span class="tag">PostgreSQL</span><span class="tag">React</span><span class="tag">Nginx</span><span class="tag">TLS</span><span class="tag">Docker</span><span class="tag">UFW</span><span class="tag">Ubuntu</span>
+            <span class="tag">Node.js</span><span class="tag">Express</span><span class="tag">PostgreSQL</span><span class="tag">React</span><span class="tag">Nginx</span><span class="tag">TLS</span><span class="tag">Docker</span><span class="tag">AWS EC2</span><span class="tag">UFW</span><span class="tag">Ubuntu</span>
           </div>
-          <div class="links"><a href="https://github.com/ahmarhammad31/CN-project01-secure-fullstack-83-97" target="_blank" rel="noopener">View code →</a></div>
+          <div class="links"><a href="https://donor-registry.duckdns.org" target="_blank" rel="noopener">Live demo →</a><a href="https://github.com/ahmarhammad31/CN-project01-secure-fullstack-83-97" target="_blank" rel="noopener">View code →</a></div>
         </article>
 
         <article class="card c-amber reveal">
@@ -367,7 +368,7 @@
         </div>
         <div class="card c-cyan reveal">
           <h3>Tools &amp; Frameworks</h3>
-          <div class="tags"><span class="tag strong">Git</span><span class="tag strong">Unity</span><span class="tag">React</span><span class="tag">Node.js</span><span class="tag">Express</span><span class="tag">PostgreSQL</span><span class="tag">Docker</span><span class="tag">Nginx</span><span class="tag">Linux</span></div>
+          <div class="tags"><span class="tag strong">Git</span><span class="tag strong">Unity</span><span class="tag">React</span><span class="tag">Node.js</span><span class="tag">Express</span><span class="tag">PostgreSQL</span><span class="tag">Docker</span><span class="tag">AWS EC2</span><span class="tag">Nginx</span><span class="tag">Linux</span></div>
         </div>
         <div class="card c-pink reveal">
           <h3>Concepts</h3>
